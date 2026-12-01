@@ -355,6 +355,27 @@ img,svg,canvas{max-width:100%}
 @font-face{font-family:"SSRONET Handwritten";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/ssronet-hand.woff2") format("woff2"),url("fonts/SSRONET_Handwritten.ttf") format("truetype")}
 /* lighter example (placeholder) text */
 .step.paper input::placeholder,.step.paper textarea::placeholder{color:#c4b49c;opacity:1}
+/* promo banner + completion CTA */
+.promo{position:sticky;top:8px;z-index:35;margin:0 auto;max-width:520px;padding:0 12px}
+.promo-in{position:relative;background:var(--tex-paper,#fffaf1) 0 0/260px 260px;background-color:#fffaf1;color:var(--ink);text-align:center;
+  padding:9px 14px 8px;border-radius:0 0 10px 10px;box-shadow:0 6px 14px rgba(0,0,0,.3);border:1.5px dashed #c9a76a;border-top:0}
+.promo-in::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;
+  background:repeating-linear-gradient(-45deg,#c0352d 0 8px,#fffaf1 8px 13px,#2f6b51 13px 21px,#fffaf1 21px 26px)}
+.promo b{display:block;font-family:"Gowun Batang",serif;font-size:15px;color:var(--red);letter-spacing:-.2px;margin-top:3px}
+.promo small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;letter-spacing:-.1px}
+main{padding-top:14px}
+.kakao{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:18px;padding:16px 12px;border-radius:12px;
+  background:#FEE500;color:#000;font-weight:700;font-size:clamp(12.5px,3.8vw,16px);white-space:nowrap;letter-spacing:-.4px;text-decoration:none;box-shadow:0 3px 0 #d4be00,0 8px 16px rgba(0,0,0,.12)}
+.kakao:active{transform:translateY(2px);box-shadow:0 1px 0 #d4be00}
+.kakao svg{width:20px;height:20px;flex:none}
+.sublink{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;line-height:1.6;word-break:keep-all}
+.sendlink{margin-top:26px;padding-top:18px;border-top:1px dashed #d8c7a8;text-align:left}
+.sendlink h4{font-family:"Gowun Batang";font-size:15px;color:var(--ink)}
+.sendlink p{font-size:12.5px;color:var(--muted);margin:3px 0 8px;line-height:1.6}
+.sendlink input{width:100%;font-family:inherit!important;font-size:12px!important;border:1px solid #dccbb2!important;border-radius:8px!important;padding:11px 10px!important;background:#fff!important;color:var(--muted);cursor:pointer}
+/* centered step titles: drop the right padding reserved for the corner postmark */
+.step.paper.center h2,.step.paper.center h2{padding-left:0!important;padding-right:0!important;text-align:center}
+.how li b.ig{all:unset;font-weight:700;color:var(--red)}
 /* live version additions */
 .pubopt{display:flex;align-items:flex-start;gap:8px;margin-top:18px;font-size:13px;color:var(--muted);line-height:1.5;cursor:pointer}
 .pubopt input{width:18px;height:18px;flex:none;margin:1px 0 0;accent-color:#b8322a}
@@ -395,6 +416,9 @@ img,svg,canvas{max-width:100%}
 
 <svg class="bgmarks" id="bgmarks" viewBox="0 0 420 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
 <canvas id="snow" aria-hidden="true"></canvas>
+<div class="promo" role="note"><div class="promo-in">
+  <b>📮 카카오 1초 가입만 해도 최대 5,000원!</b>
+</div></div>
 <main>
 
 <!-- STEP 0: intro -->
@@ -414,7 +438,7 @@ img,svg,canvas{max-width:100%}
     <li><b>1</b><span>받는 사람과 한 줄 편지를 적어요</span></li>
     <li><b>2</b><span>크리스마스 카드를 고르고, <em>위타민 우표</em>를 끌어다 붙여요</span></li>
     <li><b>3</b><span>우편함에 넣고 링크를 친구에게 보내면, 친구 화면에 편지가 바로 도착해요</span></li>
-    <li><b>4</b><span>스토리에 @weetamin을 태그해 공유하면 크리스마스 소포 응모 완료</span></li>
+    <li><b>4</b><span>인스타그램 <b class="ig">@weetamin</b> 이벤트 게시물에 댓글을 남기면 크리스마스 선물 응모 완료!</span></li>
   </ul>
   </div>
   <div class="cta-wrap"><button class="btn block" onclick="go(1)">편지 쓰러 가기 ✉️</button></div>
@@ -483,20 +507,17 @@ img,svg,canvas{max-width:100%}
 <!-- STEP 4: done + share -->
 <section class="step center paper" id="s4">
   <div class="progress"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-  <h2>편지가 접수되었어요</h2>
-  <div class="share">
-    <h4>💌 <span id="shTo"></span>에게 편지 배달하기</h4>
-    <p>링크를 카톡이나 DM으로 보내면, 친구가 여는 순간 이 편지가 첫 화면에 도착해요.</p>
-    <div class="row">
-      <input id="shareUrl" readonly onclick="this.select()">
-      <button class="btn green" onclick="copyLink()">링크 복사</button>
-    </div>
+  <h2>편지가 배송되었어요 💌</h2>
+  <a class="kakao" id="joinBtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M12 3C6.48 3 2 6.46 2 10.73c0 2.75 1.85 5.16 4.63 6.53l-.95 3.48c-.08.3.26.54.52.37l4.13-2.73c.54.07 1.1.11 1.67.11 5.52 0 10-3.46 10-7.76S17.52 3 12 3z"/></svg>카카오 1초 가입하고 최대 5,000원 적립금 받기</a>
+  <a class="sublink" id="memberLink" href="https://weetamin.co.kr/board/lookbook-detail.html?product_no=196&amp;cate_no=59&amp;display_group=1" target="_blank" rel="noopener">이미 위타민 회원이라면?<br>인스타 이벤트로 크리스마스 선물 받을 기회를 잡아보세요</a>
+  <div class="sendlink">
+    <h4><span id="shTo"></span>에게 보낼 편지 링크</h4>
+    <p>링크를 누르면 복사돼요. 카톡이나 DM으로 보내면 친구 화면에 편지가 도착해요.</p>
+    <input id="shareUrl" readonly onclick="copyLink()">
     <div class="toast" id="toast"></div>
-    <button class="btn ghost block" style="margin-top:6px;padding:11px" onclick="preview()">👀 친구가 받는 화면 미리보기</button>
   </div>
-  <p class="lead" style="margin-top:18px">그리고 아래 카드를 캡처해 스토리에 올리고<br><b>@weetamin</b>과 받는 분을 태그하면 응모 완료!</p>
+  <p class="lead" style="margin-top:14px">아래 카드를 캡처해 스토리에 올리고<br><b>@weetamin</b>과 받는 분을 태그하면 응모 완료!</p>
   <div class="storywrap" id="story"></div>
-  <button class="btn ghost" onclick="reset()">한 통 더 쓰기</button>
 </section>
 
 <!-- STEP 5: receive -->
@@ -1093,6 +1114,7 @@ document.getElementById('cornerStamp').innerHTML=stampSVG('bil',true);
 /* API (Supabase) */
 const CFG=window.WEETAMIN_CONFIG||{};
 const API_ON=!!(CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY);
+$('joinBtn').href=CFG.JOIN_URL||'https://weetamin.co.kr/member/login.html';
 function rpc(fn,args){
   const h={'Content-Type':'application/json',apikey:CFG.SUPABASE_ANON_KEY};
   if(/^eyJ/.test(CFG.SUPABASE_ANON_KEY)) h.Authorization='Bearer '+CFG.SUPABASE_ANON_KEY;
